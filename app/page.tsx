@@ -1,19 +1,30 @@
+import Approach from "./components/Approach";
+import Experience from "./components/Experience";
+import Footer from "./components/Footer";
 import Grid from "./components/Grid";
 import Hero from "./components/Hero";
+import RecentProjects from "./components/RecentProjects";
 import { FloatingNavbar } from "./components/ui/FloatingNavbar";
-import { FaHome } from "react-icons/fa";
 export default function Home() {
 	return (
-		<main className="bg-darkPurple relative text-white overflow-x-clip ">
+		<main
+			id="hero"
+			className="bg-darkPurple relative text-white overflow-x-clip"
+		>
 			<FloatingNavbar
 				navItems={[
-					{ name: "Home", link: "/", icon: <FaHome color="white" size={20} /> },
-					{ name: "About", link: "/about" },
-					{ name: "Projects", link: "/projects" },
+					{ name: "Home", id: "hero" },
+					{ name: "About", id: "about" },
+					{ name: "Projects", id: "projects" },
+					{ name: "Experience", id: "experience" },
 				]}
 			/>
 			<Hero />
 			<Grid />
+			<RecentProjects />
+			<Experience />
+			<Approach />
+			<Footer />
 		</main>
 	);
 }
