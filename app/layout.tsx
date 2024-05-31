@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 		type: "website",
 		title: "Kamasah Dickson - Portfolio",
 		description:
-			"Get in touch! Visit my portfolio to explore my work and connect",
+			"Get in touch! Visit my portfolio to connect and explore my work",
 		siteName: "Kamasah Dickson - Portfolio",
 		images: [userImage as unknown as string],
 		emails: ["kamasahdickson19@gmail.com"],
@@ -26,7 +26,8 @@ export const metadata: Metadata = {
 		card: "summary",
 		title: "Kamasah Dickson - Portfolio",
 		description:
-			"Get in touch! Visit my portfolio to explore my work and connect",
+			"Get in touch! Visit my portfolio to connect and explore my work",
+
 		images: [userImage as unknown as string],
 		creator: "@Kamas_DEV",
 	},
