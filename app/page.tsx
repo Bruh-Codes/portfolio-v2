@@ -20,7 +20,7 @@ export default function Home() {
 				]}
 			/>
 			<Hero />
-			<Grid />
+			{/* <Grid /> */}
 			<RecentProjects />
 			<Experience />
 			<Approach />
