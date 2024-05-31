@@ -1,214 +1,150 @@
-import b1 from "@/public/b1.svg";
-import b5 from "@/public/b5.svg";
-import grid from "@/public/grid.svg";
+import tailwind from "@/public/tailwind.svg";
+import ts from "@/public/ts.svg";
+import next from "@/public/next.svg";
+import react from "@/public/react.svg";
+import firebase from "@/public/firebase.svg";
+import redux from "@/public/redux.svg";
+import sass from "@/public/sass.svg";
+import vite from "@/public/vite.svg";
+import solidity from "@/public/solidity.svg";
+import hardhat from "@/public/Hardhat.svg";
+import binance from "@/public/binance.svg";
+import nextAuth from "@/public/next-auth.svg";
+import exp1 from "@/public/exp1.svg";
+import exp2 from "@/public/exp2.svg";
+import exp3 from "@/public/exp3.svg";
+import exp4 from "@/public/exp4.svg";
+import { ClassValue } from "clsx";
+import chatApp from "@/public/chatApp.svg";
+import rollingboard from "@/public/rollingboard.svg";
+import smartContract from "@/public/Smart-contract-profi-lock-tokens.svg";
+import satSatAi from "@/public/satsat-ai.svg";
+import podcastApp from "@/public/podcast.svg";
+import IphPoneClone from "@/public/iphone-clone.svg";
+export interface gridProps {
+	className: ClassValue;
+	id: number;
+	title: string;
+	desc?: string;
+	backgroundImg?: boolean;
+	spareText?: string;
+}
 
-export const gridItems = [
+export const gridItems: gridProps[] = [
 	{
+		title: "I Build Together Partnering with Clients for Success",
+		className: "md:col-span-2 row-start-1",
 		id: 1,
-		title: "I prioritize client collaboration, fostering open communication ",
-		desc: "",
-		className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
-		imgClassName: "w-full h-full",
-		titleClassName: "justify-end",
-		img: b1,
-		spareImg: "",
+		backgroundImg: true,
 	},
 	{
+		title: "Focused on Usability and Design",
+		className: "md:row-start-2",
 		id: 2,
-		title: "I'm very flexible with time zone communications",
-		desc: "",
-		className: "lg:col-span-2 md:col-span-3 md:row-span-2",
-		imgClassName: "",
-		titleClassName: "justify-start",
-		img: "",
-		spareImg: "",
+		spareText: "Do you want to start a project together?",
+		backgroundImg: false,
 	},
 	{
+		title: "Available Worldwide. Bridging the Communication Gap",
+		className: "md:row-start-2 lg:row-start-1",
 		id: 3,
-		title: "My tech stack",
-		desc: "I constantly try to improve",
-		className: "lg:col-span-2 md:col-span-3 md:row-span-2",
-		imgClassName: "",
-		titleClassName: "justify-center",
-		img: "",
-		spareImg: "",
-	},
-	{
-		id: 4,
-		title: "Tech enthusiast with a passion for development.",
-		desc: "",
-		className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-		imgClassName: "",
-		titleClassName: "justify-start",
-		img: grid,
-		spareImg: b5,
+		backgroundImg: false,
+		spareText: "Tech enthusiast with a passion for development.",
 	},
 
 	{
-		id: 5,
-		title: "Currently building a JS Animation library",
-		desc: "The Inside Scoop",
-		className: "md:col-span-3 md:row-span-2",
-		imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
-		titleClassName: "justify-center md:justify-start lg:justify-center",
-		img: b5,
-		spareImg: grid,
-	},
-	{
-		id: 6,
-		title: "Do you want to start a project together?",
-		desc: "",
-		className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-		imgClassName: "",
-		titleClassName: "justify-center md:max-w-full max-w-60 text-center",
-		img: "",
-		spareImg: "",
+		title: "The inside scope",
+		className: "md:col-span-2",
+		id: 4,
+		backgroundImg: false,
+		spareText: "Currently Building an AI-powered Startup",
 	},
 ];
 
 export const projects = [
 	{
 		id: 1,
-		title: "3D Solar System Planets to Explore",
-		des: "Explore the wonders of our solar system with this captivating 3D simulation of the planets using Three.js.",
-		img: "/p1.svg",
-		iconLists: ["/re.svg", "/tail.svg", "/ts.svg", "/three.svg", "/fm.svg"],
-		link: "https://github.com/adrianhajdin?tab=repositories",
+		title: "Let’s Chat - An online Chat App",
+		des: "A chat application that fosters meaningful connections between friends.",
+		img: chatApp,
+		iconLists: [redux, tailwind, ts, firebase, vite],
+		href: "https://github.com/Kamasah-Dickson/Let-s-chat",
+		liveUrl: "https://let-s-chat-gamma.vercel.app",
 	},
 	{
 		id: 2,
-		title: "Yoom - Video Conferencing App",
-		des: "Simplify your video conferencing experience with Yoom. Seamlessly connect with colleagues and friends.",
-		img: "/p2.svg",
-		iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/stream.svg", "/c.svg"],
-		link: "https://github.com/adrianhajdin/zoom-clone",
+		title: "Rollingboard -  Project Management ",
+		des: "A project management app that allows you and your team to be empowered to achieve more.",
+		img: rollingboard,
+		iconLists: [next, tailwind, ts, firebase, sass],
+		liveUrl: "https://next-crud-rust.vercel.app/",
+		href: "https://github.com/Kamasah-Dickson/Rollingboard",
 	},
 	{
 		id: 3,
-		title: "AI Image SaaS - Canva Application",
-		des: "A REAL Software-as-a-Service app with AI features and a payments and credits system using the latest tech stack.",
-		img: "/p3.svg",
-		iconLists: ["/re.svg", "/tail.svg", "/ts.svg", "/three.svg", "/c.svg"],
-		link: "https://github.com/adrianhajdin/ai_saas_app",
+		title: "Apple Clone - The 2023 Iphone 14 Pro clone ",
+		des: "I specialize in creating stunning, responsive websites that perfectly match your vision. ",
+		img: IphPoneClone,
+		iconLists: [react, vite, ts],
+		liveUrl: "https://cerulean-fenglisu-2a2e33.netlify.app/",
+		href: "https://github.com/Kamasah-Dickson/Apple-clone",
 	},
 	{
 		id: 4,
-		title: "Animated Apple Iphone 3D Website",
-		des: "Recreated the Apple iPhone 15 Pro website, combining GSAP animations and Three.js 3D effects..",
-		img: "/p4.svg",
-		iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/three.svg", "/gsap.svg"],
-		link: "https://github.com/adrianhajdin/iphone",
-	},
-];
-
-export const testimonials = [
-	{
-		quote:
-			"Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-		name: "Michael Johnson",
-		title: "Director of AlphaStream Technologies",
-	},
-	{
-		quote:
-			"Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-		name: "Michael Johnson",
-		title: "Director of AlphaStream Technologies",
-	},
-	{
-		quote:
-			"Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-		name: "Michael Johnson",
-		title: "Director of AlphaStream Technologies",
-	},
-	{
-		quote:
-			"Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-		name: "Michael Johnson",
-		title: "Director of AlphaStream Technologies",
-	},
-	{
-		quote:
-			"Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-		name: "Michael Johnson",
-		title: "Director of AlphaStream Technologies",
-	},
-];
-
-export const companies = [
-	{
-		id: 1,
-		name: "cloudinary",
-		img: "/cloud.svg",
-		nameImg: "/cloudName.svg",
-	},
-	{
-		id: 2,
-		name: "appwrite",
-		img: "/app.svg",
-		nameImg: "/appName.svg",
-	},
-	{
-		id: 3,
-		name: "HOSTINGER",
-		img: "/host.svg",
-		nameImg: "/hostName.svg",
-	},
-	{
-		id: 4,
-		name: "stream",
-		img: "/s.svg",
-		nameImg: "/streamName.svg",
+		title: "ProfiLock - Crypto Coin Staking App",
+		des: "A safe and reliable way to increase your crypto holdings. Connect your wallet and start earning.",
+		img: smartContract,
+		iconLists: [react, solidity, hardhat, binance],
+		liveUrl: "https://risein-solidity-bookcamp-dapp.vercel.app/",
+		href: "https://github.com/Kamasah-Dickson/Risein-Solidity-bookcamp-Dapp",
 	},
 	{
 		id: 5,
-		name: "docker.",
-		img: "/dock.svg",
-		nameImg: "/dockerName.svg",
+		title: "SatSat-Ai - Query Your Financial Data With Ai",
+		des: "A Software-as-a-Service app with AI features which scans your statements and provide insights about spending and more.",
+		img: satSatAi,
+		iconLists: [nextAuth, next, tailwind, sass, ts],
+		liveUrl: "https://satsat-ai.vercel.app/",
+		href: "https://github.com/SATSAT-Ai/SATSAT-Ai",
+	},
+	{
+		id: 6,
+		title: "PodCast - Listen to your favorite podcasts",
+		des: "A web application showing my favorite podcasts and allow the search of other podcasts.",
+		img: podcastApp,
+		iconLists: [next, react, sass, ts],
+		liveUrl: "https://main--splendid-lebkuchen-683006.netlify.app/",
+		href: "https://github.com/Kamasah-Dickson/podcasting-app",
 	},
 ];
 
 export const workExperience = [
 	{
 		id: 1,
-		title: "Frontend Engineer Intern",
-		desc: "Assisted in the development of a web-based platform using React.js, enhancing interactivity.",
+		title: "Frontend Engineer",
+		desc: "Developed a modern web-based Ai platform using Next js, enhancing performance, accessibility and SEO.",
 		className: "md:col-span-2",
-		thumbnail: "/exp1.svg",
+		thumbnail: exp1,
 	},
 	{
 		id: 2,
-		title: "Mobile App Dev - JSM Tech",
-		desc: "Designed and developed mobile app for both iOS & Android platforms using React Native.",
-		className: "md:col-span-2", // change to md:col-span-2
-		thumbnail: "/exp2.svg",
+		title: "Mobile App Dev",
+		desc: "Designed and developed mobile applications for both iOS & Android platforms using React Native.",
+		className: "md:col-span-2",
+		thumbnail: exp2,
 	},
 	{
 		id: 3,
 		title: "Freelance App Dev Project",
-		desc: "Led the dev of a mobile app for a client, from initial concept to deployment on app stores.",
-		className: "md:col-span-2", // change to md:col-span-2
-		thumbnail: "/exp3.svg",
+		desc: "Cross-platform app developer, Bringing complex FinTech & AgriTech solutions to life using react-native and expo",
+		className: "md:col-span-2",
+		thumbnail: exp3,
 	},
 	{
 		id: 4,
 		title: "Lead Frontend Developer",
-		desc: "Developed and maintained user-facing features using modern frontend technologies.",
+		desc: "Developed and maintained user-facing leveraging modern frontend technologies and frameworks.",
 		className: "md:col-span-2",
-		thumbnail: "/exp4.svg",
-	},
-];
-
-export const socialMedia = [
-	{
-		id: 1,
-		img: "/git.svg",
-	},
-	{
-		id: 2,
-		img: "/twit.svg",
-	},
-	{
-		id: 3,
-		img: "/link.svg",
+		thumbnail: exp4,
 	},
 ];
