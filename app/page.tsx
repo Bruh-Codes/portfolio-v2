@@ -11,7 +11,7 @@ export default function Home() {
 			id="hero"
 			className="bg-darkPurple relative text-white overflow-x-clip"
 		>
-			<FloatingNavbar
+			{/* <FloatingNavbar
 				navItems={[
 					{ name: "Home", id: "hero" },
 					{ name: "About", id: "about" },
@@ -19,12 +19,12 @@ export default function Home() {
 					{ name: "Experience", id: "experience" },
 				]}
 			/>
-			<Hero />
-			{/* <Grid /> */}
-			<RecentProjects />
+			<Hero /> */}
+			<Grid />
+			{/* <RecentProjects />
 			<Experience />
 			<Approach />
-			<Footer />
+			<Footer /> */}
 		</main>
 	);
 }
