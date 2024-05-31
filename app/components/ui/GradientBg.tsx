@@ -2,7 +2,7 @@
 import { cn } from "@/utils/cn";
 import { useEffect, useRef, useState } from "react";
 
-export const BackgroundGradientAnimation = ({
+export const GradientBg = ({
 	gradientBackgroundStart = "rgb(108, 0, 162)",
 	gradientBackgroundEnd = "rgb(0, 17, 82)",
 	firstColor = "18, 113, 255",
@@ -17,6 +17,7 @@ export const BackgroundGradientAnimation = ({
 	className,
 	interactive = true,
 	containerClassName,
+	handleCopy,
 }: {
 	gradientBackgroundStart?: string;
 	gradientBackgroundEnd?: string;
@@ -32,6 +33,7 @@ export const BackgroundGradientAnimation = ({
 	className?: string;
 	interactive?: boolean;
 	containerClassName?: string;
+	handleCopy: () => void;
 }) => {
 	const interactiveRef = useRef<HTMLDivElement>(null);
 
@@ -99,8 +101,9 @@ export const BackgroundGradientAnimation = ({
 
 	return (
 		<div
+			onClick={handleCopy}
 			className={cn(
-				"h-screen w-screen relative overflow-hidden top-0 left-0 bg-[linear-gradient(40deg,var(--gradient-background-start),var(--gradient-background-end))]",
+				"h-full w-full absolute overflow-hidden top-0 left-0 bg-[linear-gradient(40deg,var(--gradient-background-start),var(--gradient-background-end))]",
 				containerClassName
 			)}
 		>
