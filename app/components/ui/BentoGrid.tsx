@@ -13,7 +13,7 @@ import animationData from "@/data/confetti.json";
 import { IoCopyOutline } from "react-icons/io5";
 import gridBg from "@/public/grid.svg";
 import aiImage from "@/public/AI.svg";
-import { gridProps } from "../Grid";
+import { gridProps } from "@/data";
 
 export const BentoGrid = ({
 	className,
