@@ -21,6 +21,7 @@ import smartContract from "@/public/Smart-contract-profi-lock-tokens.svg";
 import satSatAi from "@/public/satsat-ai.svg";
 import podcastApp from "@/public/podcast.svg";
 import IphPoneClone from "@/public/iphone-clone.svg";
+
 export interface gridProps {
 	className: ClassValue;
 	id: number;
