@@ -73,7 +73,9 @@ export const BentoGridItem = ({
 			}
 		>
 			{id === 3 ? (
-				<div className="flex flex-col gap-6 h-full ">
+				<div
+					className={"flex flex-col gap-6 h-full md:row-start-2 lg:row-start-1"}
+				>
 					<div
 						className="border-white/[0.1] overflow-clip relative  group/bento-flex border h-full rounded-3xl"
 						style={{
@@ -118,7 +120,7 @@ export const BentoGridItem = ({
 					</div>
 				</div>
 			) : id === 2 ? (
-				<div className="flex flex-col gap-6 h-full ">
+				<div className="flex flex-col gap-6 h-full md:row-start-2">
 					<div
 						className="border-white/[0.1] overflow-clip relative  group/bento-flex border h-full rounded-3xl"
 						style={{
@@ -176,7 +178,7 @@ export const BentoGridItem = ({
 				</div>
 			) : id === 4 ? (
 				<div
-					className="flex items-center justify-center flex-col sm:flex-row gap-5 relative overflow-clip group/bento-flex h-full rounded-3xl"
+					className="flex items-center justify-center flex-col sm:flex-row gap-5 relative overflow-clip group/bento-flex h-full rounded-3xl md:col-span-2"
 					style={{
 						backgroundColor:
 							"linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
@@ -215,7 +217,7 @@ export const BentoGridItem = ({
 				<div
 					className={`${
 						id === 1
-							? "flex h-full items-end max-w-lg group-hover/bento:scale-[1.04]"
+							? "flex h-full items-end max-w-lg group-hover/bento:scale-[1.04] md:col-span-2 row-start-1"
 							: "group-hover/bento:translate-x-2"
 					} transition duration-200`}
 				>
