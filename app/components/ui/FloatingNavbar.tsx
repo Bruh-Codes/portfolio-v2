@@ -23,8 +23,6 @@ export const FloatingNavbar = ({
 
 	const handleScrollIntoView = (id: string) => {
 		const element = document.getElementById(id);
-		console.log(id);
-		console.log(element);
 		if (element) {
 			element.scrollIntoView({ behavior: "smooth" });
 		}
