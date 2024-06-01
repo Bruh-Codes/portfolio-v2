@@ -2,6 +2,7 @@ import { FaLocationArrow } from "react-icons/fa6";
 import footerGrid from "@/public/footer-grid.svg";
 import { FaInstagram } from "react-icons/fa";
 import { FaXTwitter, FaGithub, FaLinkedin } from "react-icons/fa6";
+import { SiBuymeacoffee } from "react-icons/si";
 import Image from "next/image";
 import MagicButton from "./ui/MagicButton";
 import Link from "next/link";
@@ -47,6 +48,16 @@ const Footer = () => {
 				/>
 			),
 			link: "https://www.linkedin.com/in/kamasah-dickson-8506a6230/",
+		},
+		{
+			id: 5,
+			icon: (
+				<SiBuymeacoffee
+					size={25}
+					className="group-hover:text-white text-white/70 transition-all duration-200"
+				/>
+			),
+			link: "https://buymeacoffee.com/kamasahdickson",
 		},
 	];
 	return (
