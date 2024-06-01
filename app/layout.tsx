@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import userImage from "@/public/userImage.jpg";
+import userImage2 from "./icon.jpeg";
+
 import { ThemeProvider } from "./components/theme-Provider";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
 		description:
 			"Get in touch! Visit my portfolio to connect and explore my work",
 
-		images: [userImage as unknown as string],
+		images: [userImage as unknown as string, userImage2 as unknown as string],
 		creator: "@Kamas_DEV",
 	},
 };
