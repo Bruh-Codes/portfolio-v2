@@ -43,18 +43,16 @@ export const BentoGridItem = ({
 }: gridProps) => {
 	const [copied, setCopied] = useState(false);
 
-	const handleCopy = async () => {
-		await navigator.clipboard
-			.writeText("kamasahdickson19@gmail.com")
-			.then(() => {
-				setCopied(true);
-			});
+	const handleCopy = () => {
+		navigator.clipboard.writeText("kamasahdickson19@gmail.com").then(() => {
+			setCopied(true);
+		});
 	};
 
 	return (
 		<div
 			className={cn(
-				"relative overflow-clip rounded-3xl hover:shadow-xl group/bento transition duration-200 bg-no-repeat bg-center bg-240% md:bg-150% sm:bg-170% shadow-input dark:shadow-none flex flex-col space-y-4 h-[300px] md:h-full",
+				"relative overflow-clip rounded-3xl hover:shadow-xl group/bento transition duration-200 bg-no-repeat bg-center bg-240% md:bg-150% sm:bg-170% shadow-input shadow-none flex flex-col space-y-4 h-[300px] md:h-full",
 				className,
 				{ "border-white/[0.1] border": id != 3 && id != 2 }
 			)}
@@ -85,7 +83,7 @@ export const BentoGridItem = ({
 						}}
 					>
 						<h2
-							className="text-xl m-3 font-sans font-bold transition duration-200 text-neutral-600 dark:text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs
+							className="text-xl m-3 font-sans font-bold transition duration-200 text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs
 
 			"
 						>
@@ -106,7 +104,7 @@ export const BentoGridItem = ({
 						}}
 					>
 						<h2
-							className="text-xl font-sans font-bold transition duration-200 text-neutral-600 dark:text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs m-3
+							className="text-xl font-sans font-bold transition duration-200 text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs m-3
 
 			"
 						>
@@ -130,7 +128,7 @@ export const BentoGridItem = ({
 						}}
 					>
 						<h2
-							className="text-2xl m-3 font-sans font-bold transition duration-200 text-neutral-600 dark:text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs
+							className="text-2xl m-3 font-sans font-bold transition duration-200 text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs
 
 			"
 						>
@@ -151,7 +149,7 @@ export const BentoGridItem = ({
 						}}
 					>
 						<GradientBg handleCopy={handleCopy}>
-							<h2 className="text-xl font-sans font-bold text-center mx-auto duration-200 text-neutral-600 dark:text-neutral-200 max-w-xs m-3">
+							<h2 className="text-xl font-sans font-bold text-center mx-auto duration-200 text-neutral-200 max-w-xs m-3">
 								{spareText}
 								<div className="absolute bottom-0 right-0 top-0 left-0">
 									<Lottie
@@ -187,14 +185,14 @@ export const BentoGridItem = ({
 				>
 					<div className="flex-[2] mx-5">
 						<h2
-							className="text-lg tracking-widest m-3 font-sans font-normal uppercase transition duration-200 text-neutral-600 dark:text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs
+							className="text-lg tracking-widest m-3 font-sans font-normal uppercase transition duration-200 text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs
 
 						"
 						>
 							{title}
 						</h2>
 						<h2
-							className="text-2xl lg:text-4xl font-sans font-bold transition duration-200 text-neutral-600 dark:text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-md
+							className="text-2xl lg:text-4xl font-sans font-bold transition duration-200 text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-md
 
 	"
 						>
@@ -224,14 +222,12 @@ export const BentoGridItem = ({
 					<h2
 						className={`${
 							id == 1 ? "text-2xl md:text-4xl m-10" : "text-xl m-2"
-						}   'font-sans font-bold text-neutral-600 dark:text-neutral-200`}
+						}   'font-sans font-bold text-neutral-200`}
 					>
 						{title}
 					</h2>
 					{desc && (
-						<div className="font-sans font-normal text-neutral-600 text-xs dark:text-neutral-300">
-							{desc}
-						</div>
+						<div className="font-sans font-normal text-neutral-300">{desc}</div>
 					)}
 				</div>
 			)}

@@ -62,7 +62,7 @@ const Footer = () => {
 	];
 	return (
 		<footer
-			className="footer-bg w-full h-full max-w-[1200px] mx-auto overflow-clip pt-20 pb-10 relative"
+			className="footer-bg px-5 w-full h-full max-w-[1200px] mx-auto overflow-clip pt-20 pb-10 relative"
 			id="contact"
 		>
 			<div className="flex flex-col items-center">
@@ -83,7 +83,7 @@ const Footer = () => {
 					/>
 				</a>
 			</div>
-			<div className="flex mt-16 md:flex-row flex-col justify-between items-center">
+			<div className="flex mt-16 md:flex-row gap-5 flex-col justify-between items-center">
 				<p className="md:text-base text-sm md:font-normal text-white/70 font-light">
 					Copyright © 2024 Kamasah Dickson
 				</p>

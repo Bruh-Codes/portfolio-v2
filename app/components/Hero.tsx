@@ -15,7 +15,7 @@ const Hero = () => {
 
 	return (
 		<div>
-			<div className=" h-full absolute inset-0 w-full dark:bg-black/5 bg-white/10  dark:bg-grid-white/[0.02] bg-grid-black/[0.02] flex items-center justify-center"></div>
+			<div className=" h-full absolute inset-0 w-full bg-black/5  bg-grid-white/[0.02] flex items-center justify-center"></div>
 			<Spotlight
 				className=" -top-24 -left-10 md:left-16 md:-top-52 h-screen "
 				fill="white"

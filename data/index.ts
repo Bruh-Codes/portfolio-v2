@@ -58,7 +58,7 @@ export const gridItems: gridProps[] = [
 		className: "md:col-span-2",
 		id: 4,
 		backgroundImg: false,
-		spareText: "Currently Building an AI-powered Startup",
+		spareText: "Currently Building an AI powered Startup",
 	},
 ];
 

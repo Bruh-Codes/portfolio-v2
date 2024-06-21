@@ -35,7 +35,7 @@ export const TextGenerateEffect = ({
 							className={`${
 								idx >= 9 || idx == 4 || idx == 6
 									? "text-lightPurple"
-									: "dark:text-white text-black "
+									: "text-white "
 							} opacity-0 ${className}`}
 						>
 							{word}{" "}
@@ -49,7 +49,7 @@ export const TextGenerateEffect = ({
 	return (
 		<div className={cn("font-bold", className)}>
 			<div className="mt-4">
-				<div className=" dark:text-white text-black text-2xl leading-snug tracking-wide">
+				<div className=" text-white text-2xl leading-snug tracking-wide">
 					{renderWords()}
 				</div>
 			</div>

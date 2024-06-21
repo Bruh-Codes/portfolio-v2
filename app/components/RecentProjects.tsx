@@ -11,15 +11,15 @@ const RecentProjects = () => {
 			<h1 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold">
 				A Selection Of <span className="text-lightPurple">Recent Projects</span>
 			</h1>
-			<div className="flex flex-col md:flex-row flex-wrap gap-[4.5rem] mt-10 p-4 items-center justify-center">
+			<div className="flex flex-col md:flex-row md:flex-wrap gap-[4.5rem] mt-10 p-4 items-center justify-center">
 				{projects.map(({ des, id, img, href, title, iconLists, liveUrl }) => {
 					return (
-						<div key={id} className="w-fit h-fit">
+						<div key={id} className="w-full md:w-fit h-fit">
 							<PinContainer
 								title={title}
 								href={href}
 								className="relative"
-								containerClassName="w-fit h-fit"
+								containerClassName="w-full h-fit"
 							>
 								<div className="relative flex items-center justify-center sm:w-96 w-[80vw] h-[30vh] mb-10 overflow-clip">
 									<div className="relative w-full h-full overflow-clip lg:rounded-3xl bg-[#13162d]">
