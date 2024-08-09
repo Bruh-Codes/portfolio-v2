@@ -35,8 +35,9 @@ const Hero = () => {
 						}
 					/>
 				</h2>
-				<p className="my-4 tracking-wider text-md md:text-xl max-w-sm text-blue-100 md:max-w-[350px] mx-auto">
-					Hi! I’m Dickson, A Frontend Engineer Based In Ghana.
+				<p className="my-4 tracking-wider text-md md:text-lg max-w-sm text-blue-100 md:max-w-[350px] mx-auto">
+					Hi! I’m Dickson, A Frontend Engineer, Smart Contracts and Web3
+					Developer.
 				</p>
 
 				<MagicButton
