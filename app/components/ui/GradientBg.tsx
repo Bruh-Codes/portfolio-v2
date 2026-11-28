@@ -1,6 +1,8 @@
 "use client";
 import { cn } from "@/utils/cn";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const noopSubscribe = () => () => {};
 
 export const GradientBg = ({
 	gradientBackgroundStart = "rgb(108, 0, 162)",
@@ -94,10 +96,12 @@ export const GradientBg = ({
 		}
 	};
 
-	const [isSafari, setIsSafari] = useState(false);
-	useEffect(() => {
-		setIsSafari(/^((?!chrome|android).)*safari/i.test(navigator.userAgent));
-	}, []);
+	// Read the browser once on the client; the server render assumes "not Safari".
+	const isSafari = useSyncExternalStore(
+		noopSubscribe,
+		() => /^((?!chrome|android).)*safari/i.test(navigator.userAgent),
+		() => false
+	);
 
 	return (
 		<div

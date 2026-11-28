@@ -1,85 +1,111 @@
-import { projects } from "@/data";
+import { featuredProjects, githubUrl } from "@/data";
 import React from "react";
 import { PinContainer } from "./ui/3d-pin";
 import Image from "next/image";
-import { FaLocationArrow } from "react-icons/fa";
+import { FaGithub, FaLocationArrow } from "react-icons/fa";
 import gradientBg from "@/public/gradientbg.svg";
 
 const RecentProjects = () => {
 	return (
 		<div className="py-20" id="projects">
-			<h1 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold">
+			<h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold">
 				A Selection Of <span className="text-lightPurple">Recent Projects</span>
-			</h1>
-			<div className="flex flex-col md:flex-row md:flex-wrap gap-[4.5rem] mt-10 p-4 items-center justify-center">
-				{projects.map(({ des, id, img, href, title, iconLists, liveUrl }) => {
+			</h2>
+			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 mt-6 px-4 max-w-7xl mx-auto justify-items-center">
+				{featuredProjects.map(({ id, title, subtitle, des, img, tags, liveUrl, badge }) => {
+					const href = liveUrl ?? githubUrl;
 					return (
-						<div key={id} className="w-full md:w-fit h-fit">
-							<PinContainer
-								title={title}
-								href={href}
-								className="relative"
-								containerClassName="w-full h-fit"
-							>
-								<div className="relative flex items-center justify-center sm:w-96 w-[80vw] h-[30vh] mb-10 overflow-clip">
-									<div className="relative w-full h-full overflow-clip lg:rounded-3xl bg-[#13162d]">
-										<Image
-											src={gradientBg}
-											alt="background"
-											className="absolute w-full h-full object-cover"
-										/>
-										<a
-											target="_blank"
-											href={href}
-											className="p-1 z-10 relative"
-										>
-											<Image className="h-auto w-full" src={img} alt="" />
-										</a>
-									</div>
+						<PinContainer
+							key={id}
+							title={liveUrl ? liveUrl.replace("https://", "") : title}
+							href={href}
+							containerClassName="w-fit"
+							flatBelow={0.63}
+						>
+							<div className="w-[75vw] sm:w-[15.5rem]">
+								<div className="relative w-full h-36 mb-4 overflow-clip rounded-2xl bg-[#13162d]">
+									<Image
+										src={gradientBg}
+										alt=""
+										className="absolute w-full h-full object-cover"
+									/>
+									<Image
+										src={img}
+										alt={`${title} screenshot`}
+										fill
+										sizes="250px"
+										className="object-cover object-center p-1 rounded-2xl"
+									/>
+									{badge && (
+										<span className="absolute top-2 left-2 z-10 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-medium text-lightPurple border border-lightPurple/30">
+											🏆 {badge}
+										</span>
+									)}
 								</div>
-								<h1 className="font-bold lg:text-2xl md:text-xl text-base line-clamp-1">
-									{title}
-								</h1>
 
-								<p
-									className="lg:text-xl lg:font-normal font-light text-sm line-clamp-2"
-									style={{
-										color: "#BEC1DD",
-										margin: "1vh 0",
-									}}
-								>
+								<h3 className="font-bold text-lg line-clamp-1">{title}</h3>
+								<p className="text-xs text-lightPurple">{subtitle}</p>
+								<p className="text-sm font-light line-clamp-2 mt-2 text-[#BEC1DD]">
 									{des}
 								</p>
-								<div className="flex items-center justify-between mt-7 mb-3">
-									<div className="flex items-center">
-										{iconLists.map((icon, index) => (
-											<div
-												key={index}
-												className="border border-white/[.2] rounded-full bg-black lg:w-10 lg:h-10 w-8 h-8 flex justify-center items-center"
-												style={{
-													transform: `translateX(-${5 * index + 2}px)`,
-												}}
+
+								<div className="flex items-end justify-between gap-2 mt-4">
+									<div className="flex flex-wrap gap-1">
+										{tags.slice(0, 3).map((tag) => (
+											<span
+												key={tag}
+												className="rounded-full border border-white/[.2] bg-black px-2 py-0.5 text-[11px] text-neutral-300"
 											>
-												<Image src={icon} alt="icon5" className="p-2" />
-											</div>
+												{tag}
+											</span>
 										))}
 									</div>
-
-									<div className="flex justify-center items-center">
+									{liveUrl && (
 										<a
 											href={liveUrl}
 											target="_blank"
-											className="flex lg:text-xl md:text-xs text-sm text-purple"
+											rel="noopener noreferrer"
+											className="flex shrink-0 items-center gap-1.5 text-sm text-purple"
 										>
-											Check Live Site
+											Live
+											<FaLocationArrow size={11} color="#CBACF9" />
 										</a>
-										<FaLocationArrow className="ms-3" color="#CBACF9" />
-									</div>
+									)}
 								</div>
-							</PinContainer>
-						</div>
+							</div>
+						</PinContainer>
 					);
 				})}
+
+				<PinContainer title="github.com/Bruh-Codes" href={githubUrl} containerClassName="w-fit"
+							flatBelow={0.63}>
+					<div className="w-[75vw] sm:w-[15.5rem]">
+						<div className="relative flex w-full h-36 mb-4 items-center justify-center overflow-clip rounded-2xl bg-[#13162d]">
+							<Image
+								src={gradientBg}
+								alt=""
+								className="absolute w-full h-full object-cover"
+							/>
+							<FaGithub size={56} className="relative text-white" />
+						</div>
+						<h3 className="font-bold text-lg">More on GitHub</h3>
+						<p className="text-xs text-lightPurple">Open source &amp; side projects</p>
+						<p className="text-sm font-light line-clamp-2 mt-2 text-[#BEC1DD]">
+							Explore the rest of my projects, experiments and contributions.
+						</p>
+						<div className="flex justify-end mt-4">
+							<a
+								href={githubUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="flex items-center gap-1.5 text-sm text-purple"
+							>
+								View GitHub
+								<FaLocationArrow size={11} color="#CBACF9" />
+							</a>
+						</div>
+					</div>
+				</PinContainer>
 			</div>
 		</div>
 	);

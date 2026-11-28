@@ -10,20 +10,31 @@ export const PinContainer = ({
 	href,
 	className,
 	containerClassName,
+	flatBelow,
 }: {
 	children: React.ReactNode;
 	title?: string;
 	href: string;
 	className?: string;
 	containerClassName?: string;
+	/** Fraction of the container height below which the card stays flat. */
+	flatBelow?: number;
 }) => {
 	const [transform, setTransform] = useState(
 		"translate(-50%,-50%) rotateX(0deg)"
 	);
 
-	const onMouseEnter = () => {
-		setTransform("translate(-50%,-50%) rotateX(40deg) scale(0.8)");
+	// Tilt the card while the pointer is over its upper (image) part and keep it
+	// flat over the lower part (text, tags, links). The position is measured
+	// against the static outer container, so the card moving can't cause a loop.
+	const TILTED = "translate(-50%,-50%) rotateX(40deg) scale(0.8)";
+	const FLAT = "translate(-50%,-50%) rotateX(0deg) scale(1)";
+	const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+		const rect = e.currentTarget.getBoundingClientRect();
+		const y = (e.clientY - rect.top) / rect.height;
+		setTransform(flatBelow !== undefined && y > flatBelow ? FLAT : TILTED);
 	};
+
 	const onMouseLeave = () => {
 		setTransform("translate(-50%,-50%) rotateX(0deg) scale(1)");
 	};
@@ -34,7 +45,7 @@ export const PinContainer = ({
 				"relative group/pin z-50 cursor-pointer",
 				containerClassName
 			)}
-			onMouseEnter={onMouseEnter}
+			onMouseMove={onMouseMove}
 			onMouseLeave={onMouseLeave}
 		>
 			<div
@@ -66,7 +77,7 @@ export const PinPerspective = ({
 	href: string;
 }) => {
 	return (
-		<motion.div className="w-96 h-[27rem] flex items-center justify-center opacity-0 group-hover/pin:opacity-100 z-[60] transition duration-500">
+		<motion.div className="w-[85vw] sm:w-[18rem] h-[29rem] flex items-center justify-center opacity-0 group-hover/pin:opacity-100 z-[60] transition duration-500">
 			<div className=" w-full h-full -mt-7 flex-none  inset-0">
 				<div className="absolute top-14 inset-x-0  flex justify-center">
 					<Link

@@ -42,34 +42,28 @@ const Icon = ({ className, ...rest }: any) => {
 const Approach = () => {
 	return (
 		<section id="approach" className="w-full py-12 max-w-[1200px] mx-auto px-5">
-			<h1 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold">
+			<h2 className="text-center text-2xl md:text-3xl lg:text-4xl font-bold">
 				My <span className="text-lightPurple">approach</span>
-			</h1>
-			<div className="my-20 flex flex-col lg:flex-row items-center justify-center w-full gap-4">
+			</h2>
+			<div className="my-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-4 w-full max-w-6xl mx-auto">
 				<Card
-					title="Planning & Strategy"
+					title="Discover & Plan"
 					icon={<AceternityIcon order="Phase 1" />}
-					des="We'll collaborate to map out your website's goals, target audience, 
-          and key functionalities. We'll discuss things like site structure, 
-          navigation, and content requirements."
+					des="We define the problem, the users and what success looks like, then map out the system before writing code."
 				>
 					<RevealEffect containerClassName="bg-emerald-900 rounded-3xl overflow-hidden" />
 				</Card>
 				<Card
-					title="Development & Progress Update"
+					title="Build & Iterate"
 					icon={<AceternityIcon order="Phase 2" />}
-					des="Once we agree on the plan, I cue my lofi playlist and dive into
-          coding. From initial sketches to polished code, I keep you updated
-          every step of the way."
+					des="I build in small, working pieces and share progress often, so you see real results early and can steer."
 				>
 					<RevealEffect containerClassName="bg-pink-900 rounded-3xl overflow-hidden" />
 				</Card>
 				<Card
-					title="Development & Launch"
+					title="Launch & Scale"
 					icon={<AceternityIcon order="Phase 3" />}
-					des="This is where the magic happens! Based on the approved design, 
-          I'll translate everything into functional code, building your website
-          from the ground up."
+					des="I ship to production with testing and monitoring, then keep improving it as real users arrive."
 				>
 					<RevealEffect containerClassName="bg-sky-600 rounded-3xl overflow-hidden" />
 				</Card>
@@ -97,7 +91,7 @@ const Card = ({
 			onMouseEnter={() => setHovered(true)}
 			onMouseLeave={() => setHovered(false)}
 			className="border group/canvas-card flex items-center justify-center
-       border-white/[0.2]  max-w-sm w-full mx-auto p-4 relative lg:h-[35rem] rounded-3xl "
+       border-white/[0.2]  w-full p-4 relative h-[26rem] lg:h-[35rem] rounded-3xl "
 			style={{
 				background: "rgb(4,7,29)",
 				backgroundColor:

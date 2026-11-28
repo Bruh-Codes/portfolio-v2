@@ -1,10 +1,9 @@
-import { FaLocationArrow } from "react-icons/fa6";
 import footerGrid from "@/public/footer-grid.svg";
 import { FaInstagram } from "react-icons/fa";
 import { FaXTwitter, FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiBuymeacoffee } from "react-icons/si";
 import Image from "next/image";
-import MagicButton from "./ui/MagicButton";
+import ContactButton from "./ContactButton";
 import Link from "next/link";
 
 const Footer = () => {
@@ -66,22 +65,16 @@ const Footer = () => {
 			id="contact"
 		>
 			<div className="flex flex-col items-center">
-				<h1 className="text-center md:max-w-2xl lg:max-w-3xl font-semibold text-4xl md:text-5xl">
+				<h2 className="text-center md:max-w-2xl lg:max-w-3xl font-semibold text-4xl md:text-5xl">
 					Ready to take your{" "}
 					<span className="text-lightPurple">digital presence</span> to the{" "}
 					<span className="text-lightPurple">next level?</span>
-				</h1>
+				</h2>
 				<p className="text-white-200 md:mt-10 my-5 text-center max-w-lg">
 					Reach out to me today and let&apos;s discuss how I can help you
 					achieve your goals.
 				</p>
-				<a href="mailto:kamasahdickson19@gmail.com">
-					<MagicButton
-						title="Let's get in touch"
-						icon={<FaLocationArrow />}
-						iconPosition="right"
-					/>
-				</a>
+				<ContactButton />
 			</div>
 			<div className="flex mt-16 md:flex-row gap-5 flex-col justify-between items-center">
 				<p className="md:text-base text-sm md:font-normal text-white/70 font-light">

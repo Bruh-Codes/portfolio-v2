@@ -6,9 +6,9 @@ import codingImg from "@/public/codebg.svg";
 import MagicButton from "./MagicButton";
 import codeSkeleton from "@/public/code-skeleton.svg";
 import { GradientBg } from "./GradientBg";
-import Lottie from "react-lottie";
+import dynamic from "next/dynamic";
+const Confetti = dynamic(() => import("./Confetti"), { ssr: false });
 import { useState } from "react";
-import animationData from "@/data/confetti.json";
 import { IoCopyOutline } from "react-icons/io5";
 import gridBg from "@/public/grid.svg";
 import aiImage from "@/public/AI.svg";
@@ -44,9 +44,13 @@ export const BentoGridItem = ({
 	const [copied, setCopied] = useState(false);
 
 	const handleCopy = () => {
-		navigator.clipboard.writeText("kamasahdickson19@gmail.com").then(() => {
-			setCopied(true);
-		});
+		navigator.clipboard
+			.writeText("kamasahdickson19@gmail.com")
+			.then(() => setCopied(true))
+			// Clipboard can be blocked (permissions, unfocused tab): open the mail app instead.
+			.catch(() => {
+				window.location.href = "mailto:kamasahdickson19@gmail.com";
+			});
 	};
 
 	return (
@@ -72,10 +76,10 @@ export const BentoGridItem = ({
 		>
 			{id === 3 ? (
 				<div
-					className={"flex flex-col gap-6 h-full md:row-start-2 lg:row-start-1"}
+					className={"flex flex-col gap-4 h-full md:row-start-2 lg:row-start-1"}
 				>
 					<div
-						className="border-white/[0.1] overflow-clip relative  group/bento-flex border h-full rounded-3xl"
+						className="border-white/[0.1] overflow-clip relative  group/bento-flex border h-full lg:flex-[3] rounded-3xl"
 						style={{
 							backgroundColor:
 								"linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
@@ -90,13 +94,13 @@ export const BentoGridItem = ({
 							{title}
 						</h2>
 						<Image
-							className="select-none !m-0 h-full w-full absolute inset-0 top-3"
+							className="select-none !m-0 h-full w-full absolute inset-0 top-3 object-contain object-bottom"
 							src={countryBg}
 							alt="globe"
 						/>
 					</div>
 					<div
-						className="border-white/[0.1] relative overflow-clip group/bento-flex border h-full rounded-3xl"
+						className="border-white/[0.1] relative overflow-clip group/bento-flex border h-full lg:flex-[2] rounded-3xl"
 						style={{
 							backgroundColor:
 								"linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
@@ -118,9 +122,9 @@ export const BentoGridItem = ({
 					</div>
 				</div>
 			) : id === 2 ? (
-				<div className="flex flex-col gap-6 h-full md:row-start-2">
+				<div className="flex flex-col gap-4 h-full md:row-start-2">
 					<div
-						className="border-white/[0.1] overflow-clip relative  group/bento-flex border h-full rounded-3xl"
+						className="border-white/[0.1] overflow-clip relative  group/bento-flex border h-full lg:flex-[2] rounded-3xl"
 						style={{
 							backgroundColor:
 								"linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
@@ -138,10 +142,11 @@ export const BentoGridItem = ({
 							className="select-none  !m-0 absolute -top-5  right-0 w-[400px] h-auto"
 							src={codeSkeleton}
 							alt="code"
+							loading="eager"
 						/>
 					</div>
 					<div
-						className="border-white/[0.1] relative overflow-clip transition border h-full rounded-3xl"
+						className="border-white/[0.1] relative overflow-clip transition border h-full lg:flex-[3] rounded-3xl"
 						style={{
 							backgroundColor:
 								"linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
@@ -152,16 +157,7 @@ export const BentoGridItem = ({
 							<h2 className="text-xl font-sans font-bold text-center mx-auto duration-200 text-neutral-200 max-w-xs m-3">
 								{spareText}
 								<div className="absolute bottom-0 right-0 top-0 left-0">
-									<Lottie
-										options={{
-											loop: copied,
-											autoplay: copied,
-											animationData,
-											rendererSettings: {
-												preserveAspectRatio: "xMidYMid slice",
-											},
-										}}
-									/>
+									{copied && <Confetti />}
 								</div>
 							</h2>
 							<MagicButton
@@ -176,14 +172,14 @@ export const BentoGridItem = ({
 				</div>
 			) : id === 4 ? (
 				<div
-					className="flex items-center justify-center flex-col sm:flex-row gap-5 relative overflow-clip group/bento-flex h-full rounded-3xl md:col-span-2"
+					className="flex items-center justify-center flex-col sm:flex-row lg:flex-col lg:justify-between lg:items-start lg:py-6 gap-5 relative overflow-clip group/bento-flex h-full rounded-3xl md:col-span-2"
 					style={{
 						backgroundColor:
 							"linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
 						background: "rgb(4,7,29)",
 					}}
 				>
-					<div className="flex-[2] mx-5">
+					<div className="flex-[2] lg:flex-none mx-5 relative z-10">
 						<h2
 							className="text-lg tracking-widest m-3 font-sans font-normal uppercase transition duration-200 text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-xs
 
@@ -192,7 +188,7 @@ export const BentoGridItem = ({
 							{title}
 						</h2>
 						<h2
-							className="text-2xl lg:text-4xl font-sans font-bold transition duration-200 text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-md
+							className="text-2xl lg:text-3xl font-sans font-bold transition duration-200 text-neutral-200 group-hover/bento-flex:translate-x-2 max-w-md
 
 	"
 						>
@@ -201,7 +197,7 @@ export const BentoGridItem = ({
 					</div>
 
 					<Image
-						className="select-none !m-0 flex-[2] absolute sm:relative sm:bottom-0 -bottom-28 min-[470px]:-bottom-20 md:relative w-[250px] md:w-full h-full transition group-hover/bento-flex:-translate-x-2"
+						className="select-none !m-0 flex-[2] absolute sm:relative sm:bottom-0 -bottom-28 min-[470px]:-bottom-20 md:relative w-[250px] md:w-full h-full lg:h-auto lg:w-auto lg:max-h-[55%] lg:self-end lg:mr-4 transition group-hover/bento-flex:-translate-x-2"
 						src={aiImage}
 						alt="Ai"
 					/>

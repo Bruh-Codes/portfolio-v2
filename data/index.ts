@@ -33,21 +33,15 @@ export interface gridProps {
 
 export const gridItems: gridProps[] = [
 	{
-		title: "I Build Together Partnering with Clients for Success",
-		className: "md:col-span-2 row-start-1",
-		id: 1,
-		backgroundImg: true,
-	},
-	{
 		title: "Focused on Usability and Design",
-		className: "md:row-start-2",
+		className: "",
 		id: 2,
 		spareText: "Do you want to start a project together?",
 		backgroundImg: false,
 	},
 	{
 		title: "Available Worldwide. Bridging the Communication Gap",
-		className: "md:row-start-2 lg:row-start-1",
+		className: "",
 		id: 3,
 		backgroundImg: false,
 		spareText: "Tech enthusiast with a passion for development.",
@@ -55,12 +49,57 @@ export const gridItems: gridProps[] = [
 
 	{
 		title: "The inside scope",
-		className: "md:col-span-2",
+		className: "md:col-span-2 lg:col-span-1",
 		id: 4,
 		backgroundImg: false,
 		spareText: "Currently Building an AI powered Startup",
 	},
 ];
+
+
+export interface FeaturedProject {
+	id: number;
+	title: string;
+	subtitle: string;
+	des: string;
+	img: string;
+	tags: string[];
+	liveUrl?: string;
+	codeUrl?: string;
+	badge?: string;
+}
+
+export const featuredProjects: FeaturedProject[] = [
+	{
+		id: 1,
+		title: "Salescom",
+		subtitle: "AI sales platform",
+		des: "Turns DMs from WhatsApp, Instagram, Messenger and Meta ads into qualified leads, then hands high-intent buyers to sales teams.",
+		img: "/projects/salescom.jpg",
+		tags: ["Python", "FastAPI", "LangGraph", "PostgreSQL"],
+		liveUrl: "https://salescom.app",
+	},
+	{
+		id: 2,
+		title: "Entechprice AI",
+		subtitle: "Custom AI solutions",
+		des: "Builds tailored AI-powered solutions for businesses using AI and cloud compute.",
+		img: "/projects/entechprice.jpg",
+		tags: ["AI Agents", "LLMs", "Cloud"],
+		liveUrl: "https://entechprice.ai",
+	},
+	{
+		id: 3,
+		title: "YieldEDU",
+		subtitle: "On-chain education finance",
+		des: "Turns education into a transparent on-chain experience where learners show verified progress and investors track real impact.",
+		img: "/projects/yieldedu.png",
+		tags: ["Solidity", "Next.js", "Wagmi", "Viem"],
+		badge: "Hackathon Winner",
+	},
+];
+
+export const githubUrl = "https://github.com/Bruh-Codes";
 
 export const projects = [
 	{
@@ -122,29 +161,33 @@ export const projects = [
 export const workExperience = [
 	{
 		id: 1,
-		title: "Frontend Engineer",
-		desc: "Engineered a modern web-based Ai platform using Next js, enhancing traffic, performance and SEO.",
+		title: "Co-Founder",
+		company: "Salescom",
+		desc: "Built an AI that turns DMs into qualified leads.",
 		className: "md:col-span-2",
 		thumbnail: exp1,
 	},
 	{
 		id: 2,
-		title: "Mobile App Dev",
-		desc: "Designed and developed mobile applications for both iOS & Android platforms using Figma and React Native.",
+		title: "Senior Engineer",
+		company: "Entechprice AI",
+		desc: "Building custom AI solutions for businesses.",
 		className: "md:col-span-2",
 		thumbnail: exp2,
 	},
 	{
 		id: 3,
-		title: "Smart Contract & DeFi Solutions",
-		desc: "Transformed complex FinTech and DeFi systems into functional solutions using Solidity and Next.js.",
+		title: "AI Agent Developer",
+		company: "Payless4Tech",
+		desc: "Built a WhatsApp AI agent handling 7,000+ chats a month.",
 		className: "md:col-span-2",
 		thumbnail: exp3,
 	},
 	{
 		id: 4,
-		title: "Lead Frontend Developer",
-		desc: "Developed and maintained project leveraging modern frontend technologies and frameworks.",
+		title: "Smart-Contract Security Engineer",
+		company: "Sentinel Audit",
+		desc: "Built an AI-powered smart-contract audit tool.",
 		className: "md:col-span-2",
 		thumbnail: exp4,
 	},

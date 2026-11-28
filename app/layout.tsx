@@ -1,38 +1,88 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import userImage from "@/public/userImage.jpg";
-import userImage2 from "./icon.jpeg";
 
 import { ThemeProvider } from "./components/theme-Provider";
+import { site, siteUrl } from "./site";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-	title: "Kamasah Dickson - Portfolio",
-	description:
-		"Get in touch! Visit my portfolio to explore my work and connect",
-	metadataBase: new URL(process.env.WEBSITE_URL as string),
+	metadataBase: new URL(siteUrl),
+	title: {
+		default: site.title,
+		template: `%s | ${site.name}`,
+	},
+	description: site.description,
+	keywords: site.keywords,
+	authors: [{ name: site.name, url: siteUrl }],
+	creator: site.name,
+	alternates: { canonical: "/" },
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: {
+			index: true,
+			follow: true,
+			"max-image-preview": "large",
+			"max-snippet": -1,
+		},
+	},
 	openGraph: {
-		type: "website",
-		title: "Kamasah Dickson - Portfolio",
-		description:
-			"Get in touch! Visit my portfolio to connect and explore my work",
-		siteName: "Kamasah Dickson - Portfolio",
-		images: [userImage as unknown as string],
-		emails: ["kamasahdickson19@gmail.com"],
+		type: "profile",
+		url: "/",
+		title: site.title,
+		description: site.description,
+		siteName: site.name,
+		locale: "en_US",
+		firstName: "Kamasah",
+		lastName: "Dickson",
+		emails: [site.email],
 		countryName: "Ghana",
-		phoneNumbers: "+233594571065",
 	},
 	twitter: {
-		card: "summary",
-		title: "Kamasah Dickson - Portfolio",
-		description:
-			"Get in touch! Visit my portfolio to connect and explore my work",
-
-		images: [userImage as unknown as string, userImage2 as unknown as string],
-		creator: "@Kamas_DEV",
+		card: "summary_large_image",
+		title: site.title,
+		description: site.description,
+		creator: site.twitter,
 	},
+};
+
+export const viewport: Viewport = {
+	themeColor: "#000319",
+	colorScheme: "dark",
+};
+
+// Structured data so search engines understand who this site is about.
+const personJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: site.name,
+	url: siteUrl,
+	email: `mailto:${site.email}`,
+	jobTitle: site.jobTitle,
+	description: site.description,
+	address: { "@type": "PostalAddress", addressCountry: "GH" },
+	worksFor: [
+		{ "@type": "Organization", name: "Salescom", url: "https://salescom.app" },
+		{
+			"@type": "Organization",
+			name: "Entechprice AI",
+			url: "https://entechprice.ai",
+		},
+	],
+	knowsAbout: [
+		"Artificial intelligence",
+		"AI agents",
+		"LangGraph",
+		"Full-stack development",
+		"Next.js",
+		"Python",
+		"Smart contracts",
+		"Solidity",
+	],
+	award: "EduChain Hackathon Winner",
+	sameAs: site.sameAs,
 };
 
 export default function RootLayout({
@@ -41,8 +91,12 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
+		<html lang="en" suppressHydrationWarning>
 			<body className={inter.className}>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+				/>
 				<ThemeProvider
 					attribute="class"
 					defaultTheme="dark"
