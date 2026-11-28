@@ -14,7 +14,6 @@ export const site = {
 	twitter: "@Kamas_DEV",
 	sameAs: [
 		"https://github.com/Bruh-Codes",
-		"https://github.com/Kamasah-Dickson",
 		"https://www.linkedin.com/in/kamasah-dickson-8506a6230/",
 		"https://x.com/Kamas_DEV",
 	],

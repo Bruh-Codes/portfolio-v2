@@ -36,7 +36,7 @@ const Footer = () => {
 					className="group-hover:text-white text-white/70 transition-all duration-200"
 				/>
 			),
-			link: "https://github.com/Kamasah-Dickson",
+			link: "https://github.com/Bruh-Codes",
 		},
 		{
 			id: 4,
