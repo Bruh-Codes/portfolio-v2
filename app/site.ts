@@ -1,8 +1,13 @@
 // Shared site details used by metadata, the sitemap, robots.txt and structured data.
-export const siteUrl = (process.env.WEBSITE_URL || "http://localhost:3000").replace(
-	/\/$/,
-	""
-);
+// Uses WEBSITE_URL when set, otherwise the production URL that Vercel or Netlify
+// provide automatically, so no extra setup is needed on those hosts.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (
+	process.env.WEBSITE_URL ||
+	(vercelUrl && `https://${vercelUrl}`) ||
+	process.env.URL ||
+	"http://localhost:3000"
+).replace(/\/$/, "");
 
 export const site = {
 	name: "Kamasah Dickson",
